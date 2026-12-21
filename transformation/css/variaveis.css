@@ -1,0 +1,28 @@
+/* Valores reutilizáveis do projeto. */
+:root {
+  /* Cores (tons de roxo) */
+  --roxo-escuro: #2e1065;
+  --roxo-principal: #6d28d9;
+  --roxo-claro: #a78bfa;
+  --lilas-fundo: #f3eeff;
+  --texto: #1f1235;
+  --branco: #ffffff;
+  --preto-fundo: #000000;
+  --cinza-camada: #262626;
+  --cinza-borda: #3a3a3a;
+
+  /* Fontes: uma para títulos e outra para o texto corrido */
+  --fonte-titulo: "Trebuchet MS", Arial, sans-serif;
+  --fonte-texto: "Segoe UI", Arial, sans-serif;
+
+  /* Espaçamentos */
+  --espaco-p: 0.5rem;
+  --espaco-m: 1rem;
+  --espaco-g: 2rem;
+  --espaco-gg: 4rem;
+
+  /* Detalhes */
+  --raio: 12px;
+  --raio-grande: 40px;
+  --largura-maxima: 1100px;
+}

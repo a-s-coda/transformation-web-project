@@ -1,0 +1,128 @@
+/* Estrutura da página: onde cada bloco fica */
+
+/* Cabeçalho: logo de um lado, menu do outro (Flexbox) */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--espaco-m) var(--espaco-g);
+  position: relative;
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  gap: var(--espaco-m);
+}
+
+/* Conteúdo centralizado, com largura máxima para facilitar a leitura */
+main {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 var(--espaco-m);
+}
+
+/* Espaço vertical entre as seções */
+section {
+  padding: var(--espaco-gg) 0;
+}
+
+main > section:not(#inicio) {
+  margin: var(--espaco-g) 0;
+  padding: var(--espaco-g);
+  background-color: var(--cinza-camada);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-grande);
+  scroll-margin-top: 5rem;
+}
+
+#inicio {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#inicio h1 {
+  text-align: center;
+}
+
+/* Grade dos cards das frentes: 1 coluna no celular */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-m);
+  margin-top: var(--espaco-m);
+}
+
+#contato .cards {
+  grid-template-columns: 1fr;
+}
+
+#como-funciona ol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-m);
+  margin-top: var(--espaco-g);
+  padding: 0;
+  list-style: none;
+  counter-reset: etapas;
+}
+
+#como-funciona li {
+  position: relative;
+  counter-increment: etapas;
+  padding: var(--espaco-g);
+  background-color: var(--preto-fundo);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio);
+}
+
+footer {
+  padding: var(--espaco-g);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #contato .cards,
+  #como-funciona ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #projetos .cards {
+    grid-template-columns: 1fr;
+  }
+
+  #como-funciona li {
+    padding: var(--espaco-g);
+  }
+}
+
+@media (min-width: 1024px) {
+  #frentes .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  main {
+    padding: 0 var(--espaco-m);
+  }
+
+  main > section:not(#inicio) {
+    margin: var(--espaco-m) 0;
+    padding: var(--espaco-g) var(--espaco-m);
+    border-radius: var(--raio-grande);
+  }
+
+  #inicio {
+    min-height: 60vh;
+  }
+}

@@ -1,0 +1,119 @@
+/* Peças reutilizáveis: botões, cards, menu e rodapé */
+
+/* Cabeçalho escuro com links claros */
+header {
+  background-color: var(--preto-fundo);
+  border-bottom: 1px solid var(--cinza-borda);
+}
+
+header a {
+  color: var(--branco);
+}
+
+.menu-botao {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio);
+  color: var(--branco);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+nav {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  padding-top: var(--espaco-m);
+}
+
+nav.menu-aberto {
+  display: flex;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Botão principal */
+.botao {
+  display: inline-block;
+  margin-top: var(--espaco-m);
+  padding: var(--espaco-p) var(--espaco-g);
+  background-color: var(--roxo-principal);
+  color: var(--branco);
+  border-radius: var(--raio);
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.botao:hover {
+  background-color: var(--roxo-escuro);
+  text-decoration: none;
+}
+
+.botao-indisponivel,
+.botao-indisponivel:hover {
+  background-color: var(--cinza-borda);
+  color: var(--branco);
+  cursor: not-allowed;
+  opacity: 0.75;
+  text-decoration: none;
+}
+
+/* Cards das frentes */
+.card {
+  padding: var(--espaco-m);
+  background-color: var(--cinza-camada);
+  border: 2px solid var(--cinza-borda);
+  border-radius: 20px;
+}
+
+#contato .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+#contato .card p {
+  flex: 1;
+}
+
+#projetos .card {
+  max-width: 760px;
+}
+
+/* Variação para as frentes "em breve" */
+.card-breve {
+  border-style: dashed;
+  opacity: 0.8;
+}
+
+/* Rodapé */
+footer {
+  background-color: var(--preto-fundo);
+  color: var(--branco);
+  border-top: 1px solid var(--cinza-borda);
+}
+
+/* Quando o JavaScript adiciona esta classe, o menu aparece */
+@media (min-width: 768px) {
+  .menu-botao {
+    display: none;
+  }
+
+  nav,
+  nav.menu-aberto {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding-top: 0;
+  }
+}
